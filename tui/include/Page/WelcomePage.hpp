@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Basic/AppContext.hpp"
+#include "Element/LongText.hpp"
 #include <ftxui/component/app.hpp>
 #include <ftxui/component/component.hpp>
 #include <ftxui/dom/elements.hpp>
@@ -34,7 +35,7 @@ inline ftxui::Component getWelcomePage(AppContext &ac) noexcept
                                    filler(),
                                    hbox({
                                        filler(),
-                                       text(logo) | bold | color(Color::RGB(0, 240, 255)),
+                                       longtext(logo) | bold | color(Color::RGB(0, 240, 255)),
                                        filler(),
                                    }),
                                    filler(),

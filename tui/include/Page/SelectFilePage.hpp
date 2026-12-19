@@ -5,6 +5,7 @@
 #include "Basic/AppContext.hpp"
 #include "Basic/PageEnum.hpp"
 #include "Component/List.hpp"
+#include "Element/LongText.hpp"
 #include "Event/LoadTestFile.hpp"
 #include "Page/SelectDirPage.hpp"
 #include <ftxui/component/component.hpp>
@@ -54,11 +55,11 @@ inline ftxui::Component getSelectFilePage(AppContext &ac) noexcept
     return Renderer(list, [list]
                     {
                         return vbox({
-                            text("json 文件列表") | bold | center,
+                            longtext("json 文件列表") | bold | center,
                             separator(),
                             list->Render() | flex,
                             separator(),
-                            text("Backspace: 返回上一级    Enter: 确认") | dim,
+                            longtext("Backspace: 返回上一级    Enter: 确认") | dim,
                         });
                     });
 }

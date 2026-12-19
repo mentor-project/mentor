@@ -2,6 +2,7 @@
 
 #include "Basic/AppContext.hpp"
 #include "Basic/PageEnum.hpp"
+#include "Element/LongText.hpp"
 #include "Page/ChoiceQuestionPage.hpp"
 #include "Page/EnsureSelectDirPage.hpp"
 #include "Page/ErrorPage.hpp"
@@ -33,7 +34,7 @@ public:
         m_pages.emplace(Page::choice_question, getChoiceQuestionPage(ac));
         m_pages.emplace(Page::essay_question, ftxui::Renderer([]()
                                                               {
-                                                                  return ftxui::text("essay_question");
+                                                                  return longtext("essay_question");
                                                               }));
         m_pages.emplace(Page::error, getErrorPage(ac));
 

@@ -4,8 +4,8 @@
 #include "Base/Event/Response.hpp"
 #include "Base/Protocol/Model.hpp"
 #include "Basic/AppContext.hpp"
+#include "Element/LongText.hpp"
 #include "Event/SubmitAnswer.hpp"
-#include "Helper/Paragragh.hpp"
 #include "Response/CheckResult.hpp"
 #include <deque>
 #include <ftxui/component/component.hpp>
@@ -37,14 +37,14 @@ public:
         constexpr int width = 72;
 
         Elements body;
-        insertParagragh(m_q->stem, width - 2, body, bold);
+        body.push_back(longtext(m_q->stem) | bold);
         if (!m_q->hint.empty())
-            insertParagragh(m_q->hint, width - 2, body, dim);
+            body.push_back(longtext(m_q->hint) | dim);
         body.push_back(separator());
 
         body.push_back(hbox({
-            text(m_q->isMultiple() ? "【多选题】" : "【单选题】") | color(Color::Yellow),
-            text("   分值 " + std::to_string(m_q->score)) | dim,
+            longtext(m_q->isMultiple() ? "【多选题】" : "【单选题】") | color(Color::Yellow),
+            longtext("   分值 " + std::to_string(m_q->score)) | dim,
         }));
 
         body.push_back(m_inner->Render() | frame);
@@ -54,20 +54,20 @@ public:
         if (m_correctness >= 0.0f)
         {
             body.push_back(m_correctness == 1.0f
-                               ? text("✓ 回答正确") | color(Color::Green) | bold
-                               : text("✗ 回答错误") | color(Color::Red) | bold);
+                               ? longtext("✓ 回答正确") | color(Color::Green) | bold
+                               : longtext("✗ 回答错误") | color(Color::Red) | bold);
             if (m_correctness != 1.0f)
-                body.push_back(text("正确答案：" +m_answer));
+                body.push_back(longtext("正确答案：" + m_answer));
             if (!m_q->solution.empty())
             {
                 body.push_back(separator());
-                body.push_back(text("解析") | bold);
-                insertParagragh(m_q->solution, width - 2, body, dim);
+                body.push_back(longtext("解析") | bold);
+                body.push_back(longtext(m_q->solution) | dim);
             }
         }
         else
         {
-            body.push_back(text("↑↓ 移动，Space 勾选，Enter 提交") | dim);
+            body.push_back(longtext("↑↓ 移动，Space 勾选，Enter 提交") | dim);
         }
 
         return vbox(std::move(body)) | border | size(WIDTH, EQUAL, width) | center;

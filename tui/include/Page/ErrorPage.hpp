@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Basic/AppContext.hpp"
+#include "Element/LongText.hpp"
 #include <ftxui/component/component.hpp>
 #include <ftxui/dom/elements.hpp>
 #include <ftxui/component/event.hpp>
@@ -14,7 +15,7 @@ inline ftxui::Component getErrorPage(AppContext &ac) noexcept
 
     return Renderer([&ac]
                     {
-                        return vbox(text(ac.error_info) | bold, separator(), text("按回车键继续")) |
+                        return vbox(longtext(ac.error_info) | bold, separator(), longtext("按回车键继续")) |
                                border | center;
                     });
 }

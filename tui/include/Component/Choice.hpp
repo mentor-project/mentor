@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Element/LongText.hpp"
 #include <ftxui/component/component.hpp>
 #include <ftxui/dom/elements.hpp>
 
@@ -25,10 +26,10 @@ inline ftxui::Component getChoiceComponent(std::string_view title,
     return Renderer(buttons, [buttons, title]
                     {
                         return vbox({
-                                   text(title) | bold,
+                                   longtext(title) | bold,
                                    separator(),
                                    buttons->Render(),
-                                   text("（↑↓ 选择，Enter 确认）") | dim,
+                                   longtext("（↑↓ 选择，Enter 确认）") | dim,
                                }) |
                                border | center;
                     });

@@ -3,6 +3,7 @@
 #include "Base/Event/Response.hpp"
 #include "Base/Protocol/Model.hpp"
 #include "Basic/AppContext.hpp"
+#include "Element/LongText.hpp"
 #include "Event/RequestQuestion.hpp"
 #include "Kernel/Kernel.hpp"
 #include <ftxui/component/app.hpp>
@@ -33,7 +34,7 @@ inline ftxui::Component getTestPreviewPage(AppContext &ac) noexcept
     return Renderer([&ac]
                     {
                         if (!ac.tinfo)
-                            return text("没有测试信息");
+                            return longtext("没有测试信息");
 
                         const auto &info = *ac.tinfo;
 
@@ -44,8 +45,8 @@ inline ftxui::Component getTestPreviewPage(AppContext &ac) noexcept
                             if (value.empty())
                                 return;
                             rows.push_back(hbox({
-                                text(label) | bold | size(WIDTH, EQUAL, 8),
-                                text(value) | flex,
+                                longtext(label) | bold | size(WIDTH, EQUAL, 8),
+                                longtext(value) | flex,
                             }));
                         };
 
@@ -53,8 +54,8 @@ inline ftxui::Component getTestPreviewPage(AppContext &ac) noexcept
                         add_row("作者", info.author);
 
                         rows.push_back(hbox({
-                            text("模式") | bold | size(WIDTH, EQUAL, 8),
-                            text(test_mode_to_string(info.mode)) | flex,
+                            longtext("模式") | bold | size(WIDTH, EQUAL, 8),
+                            longtext(test_mode_to_string(info.mode)) | flex,
                         }));
 
                         add_row("ID", std::to_string(info.id));
@@ -64,15 +65,15 @@ inline ftxui::Component getTestPreviewPage(AppContext &ac) noexcept
                         if (!info.description.empty())
                         {
                             rows.push_back(separator());
-                            rows.push_back(text("描述") | bold);
-                            rows.push_back(paragraph(info.description) | flex);
+                            rows.push_back(longtext("描述") | bold);
+                            rows.push_back(longtext(info.description) | flex);
                         }
 
-                        return vbox({text("测试信息预览") | bold | center,
+                        return vbox({longtext("测试信息预览") | bold | center,
                                      separator(),
                                      vbox(std::move(rows)) | flex,
                                      separator(),
-                                     text("按回车键继续") | dim}) |
+                                     longtext("按回车键继续") | dim}) |
                                border | size(WIDTH, LESS_THAN, 60) | center;
                     });
 }

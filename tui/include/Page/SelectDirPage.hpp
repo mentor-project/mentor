@@ -3,6 +3,7 @@
 #include "Basic/AppContext.hpp"
 #include "Basic/PageEnum.hpp"
 #include "Component/List.hpp"
+#include "Element/LongText.hpp"
 #include <filesystem>
 #include <ftxui/component/component.hpp>
 #include <ftxui/component/event.hpp>
@@ -86,11 +87,11 @@ inline ftxui::Component getSelectDirPage(AppContext &ac) noexcept
     return Renderer(list, [list]
                     {
                         return vbox({
-                            text("目录视图") | bold | center,
+                            longtext("目录视图") | bold | center,
                             separator(),
                             list->Render() | flex,
                             separator(),
-                            text("Backspace: 返回上一级    E: 选择当前目录") | dim,
+                            longtext("Backspace: 返回上一级    E: 选择当前目录") | dim,
                         });
                     });
 }
