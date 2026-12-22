@@ -16,8 +16,10 @@ using question_index = uint32_t;
 
 struct QuestionHandle
 {
-    question_index index;
-    QuestionType type;
+    question_index index{};
+    QuestionType type{QuestionType::unknown};
+
+    bool operator==(const QuestionHandle &) const = default;
 };
 
 class Kernel

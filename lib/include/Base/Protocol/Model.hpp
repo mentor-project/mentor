@@ -46,6 +46,21 @@ struct ChoiceQuestion
     bool isMultiple() const noexcept{
         return std::popcount(answer) > 1;
     }
+
+    std::string formatAnswer() const
+    {
+        std::string result;
+        for (uint32_t i = 0; i < 32; ++i)
+        {
+            if ((answer >> i) & 1u)
+            {
+                if (!result.empty())
+                    result += "、";
+                result += options[i];
+            }
+        }
+        return result;
+    }
 };
 
 struct EssayQuestion

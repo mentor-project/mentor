@@ -1,10 +1,8 @@
 #pragma once
 
 #include "Basic/AppContext.hpp"
-#include "Element/LongText.hpp"
-#include <ftxui/component/app.hpp>
-#include <ftxui/component/component.hpp>
-#include <ftxui/dom/elements.hpp>
+#include <exftxui/Element/WrappedText.hpp>
+#include <exftxui/Helper/KeyBoard.hpp>
 
 namespace mentor::tui
 {
@@ -26,27 +24,26 @@ constexpr static inline std::string_view logo = R"(
                 `----'                                             
                                                                    )";
 
-inline ftxui::Component getWelcomePage(AppContext &ac) noexcept
+inline ftxui::Element renderWelcomePage(const AppContext &) noexcept
 {
     using namespace ftxui;
-    return Renderer([]
-                    {
-                        return vbox({
-                                   filler(),
-                                   hbox({
-                                       filler(),
-                                       longtext(logo) | bold | color(Color::RGB(0, 240, 255)),
-                                       filler(),
-                                   }),
-                                   filler(),
-                               }) |
-                               bgcolor(Color::Black);
-                    });
+    using namespace exftxui;
+
+    return vbox({
+               filler(),
+               hbox({
+                   filler(),
+                   wrappedtext(logo) | bold | color(Color::RGB(0, 240, 255)),
+                   filler(),
+               }),
+               filler(),
+           }) |
+           bgcolor(Color::Black);
 }
 
 inline bool handleWelcomePageEvent(AppContext &ac, const ftxui::Event &e) noexcept
 {
-    if (e == ftxui::Event::Return)
+    if (exftxui::isKeyConfirm(e))
     {
         ac.pm.navigate(Page::select_cur_dir);
         return true;
