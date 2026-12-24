@@ -3,6 +3,8 @@
 #include "Base/Event/Response.hpp"
 #include "Base/Protocol/Model.hpp"
 #include "Basic/AppContext.hpp"
+#include "Driver/Question.hpp"
+#include "EssayQuestionPage.hpp"
 #include "Event/RequestQuestion.hpp"
 #include "Kernel/Kernel.hpp"
 #include "Page/ChoiceQuestionPage.hpp"
@@ -80,37 +82,7 @@ inline bool handleTestPreviewPageEvent(AppContext &ac, const ftxui::Event &e) no
 {
     if (exftxui::isKeyConfirm(e))
     {
-        auto payload  = std::make_unique<event::RequestQuestion>(ac.cur_question.index);
-        auto response = ac.kernel.handle(toEvent(EventType::request_question, payload));
-        if (response.type == ResponseType::post_question_failed)
-        {
-            ac.error_info     = "加载问题失败";
-            ac.error_on_click = [&ac]()
-            {
-                ac.pm.back();
-            };
-            ac.pm.navigate(Page::error);
-            return true;
-        }
-        ac.coming_question = *response.payload.get<kernel::QuestionHandle *>();
-        if (ac.kernel.is<ChoiceQuestion>(ac.coming_question))
-        {
-            if (!loadChoiceQuestion(ac))
-            {
-                ac.error_info     = "加载问题失败";
-                ac.error_on_click = [&ac]()
-                {
-                    ac.pm.back();
-                };
-                ac.pm.navigate(Page::error);
-                return true;
-            }
-            ac.pm.navigate(Page::choice_question);
-        }
-        else
-        {
-            ac.pm.navigate(Page::essay_question);
-        }
+        loadQuestion(ac);
         return true;
     }
     return false;
