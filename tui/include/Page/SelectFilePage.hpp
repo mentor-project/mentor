@@ -6,8 +6,8 @@
 #include "Basic/PageEnum.hpp"
 #include "Event/LoadTestFile.hpp"
 #include "Page/SelectDirPage.hpp"
-#include <exftxui/Element/WrappedText.hpp>
 #include <exftxui/Component/OptionList.hpp>
+#include <exftxui/Element/WrappedText.hpp>
 #include <exftxui/Event/OptionList.hpp>
 #include <memory>
 
@@ -41,7 +41,7 @@ inline ftxui::Element renderSelectFilePage(const AppContext &ac) noexcept
 
 inline void confirmSelectedFile(AppContext &ac)
 {
-    const int index     = ac.list_state.getCursor();
+    const int index = ac.list_state.getCursor();
     if (index < 0 || index >= static_cast<int>(ac.files.size()))
         return;
 

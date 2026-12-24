@@ -1,8 +1,8 @@
 #pragma once
 
 #include "Basic/AppContext.hpp"
-#include <exftxui/Helper/KeyBoard.hpp>
 #include <exftxui/Element/WrappedText.hpp>
+#include <exftxui/Helper/KeyBoard.hpp>
 
 namespace mentor::tui
 {

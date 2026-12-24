@@ -29,7 +29,8 @@ inline ftxui::Element renderChoiceQuestionPage(AppContext &ac)
     constexpr int width = 72;
 
     Elements body;
-    body.push_back(text("第 " + std::to_string(ac.cur_question_idx + 1) + " 题") | bold);
+    body.push_back(wrappedtext("第 " + std::to_string(ac.cur_question_idx + 1) + " 题") | bold);
+    body.push_back(wrappedtext(""));
     body.push_back(wrappedtext(question->stem) | bold);
     if (!question->hint.empty())
         body.push_back(wrappedtext(question->hint) | dim);

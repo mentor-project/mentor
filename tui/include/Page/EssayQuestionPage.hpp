@@ -23,9 +23,10 @@ inline ftxui::Element renderEssayQuestionPage(AppContext &ac) noexcept
     using namespace exftxui;
 
     auto question_panel = vbox({
-                              text("第 " + std::to_string(ac.cur_question_idx + 1) + " 题") | bold,
-                              wrappedtext(question->stem),
-                          });
+        wrappedtext("第 " + std::to_string(ac.cur_question_idx + 1) + " 题") | bold,
+        wrappedtext(""),
+        wrappedtext(question->stem),
+    });
 
     ac.place_holder_buffer = "第 " + std::to_string(state.inputs.size() + 1) + " 行";
     state.input.setPlaceholder(ac.place_holder_buffer);
@@ -45,7 +46,7 @@ inline ftxui::Element renderEssayQuestionPage(AppContext &ac) noexcept
                separator(),
                nav_bar,
            }) |
-           border | size(WIDTH, EQUAL,page_width) | center;
+           border | size(WIDTH, EQUAL, page_width) | center;
 }
 
 inline bool handleEssayQuestionPageEvent(AppContext &ac, const ftxui::Event &e) noexcept
