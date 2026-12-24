@@ -167,7 +167,12 @@ Response Kernel::checkChoiceQuestion(question_index qi, uint32_t choice) noexcep
 
 Response Kernel::checkEssayQuestion(question_index qi, uint32_t li, std::string_view line) noexcept
 {
-    return {ResponseType::wrong};
+    auto &q = getQuestion<EssayQuestion>(qi);
+
+    if (line == q.answers[li - 1])
+        return {ResponseType::correct};
+
+    return {ResponseType::wrong, Payload::makeOwned<response::CheckResult>(q.answers[li - 1], 0.0f)};
 }
 
 State Kernel::getState() const noexcept

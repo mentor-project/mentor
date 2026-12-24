@@ -74,4 +74,31 @@ TEST_CASE("testing kernel submit answer")
         CHECK(response.type == ResponseType::correct);
         CHECK(!result);
     }
+
+    SUBCASE("check essay question")
+    {
+        SUBCASE("check wrong answer")
+        {
+            auto payload  = std::make_unique<event::SubmitAnswer>(1u, 1u, "1");
+            auto response = k.handle(toEvent(EventType::submit_answer, payload));
+            auto result   = response.payload.get<response::CheckResult *>();
+            CHECK(response.type == ResponseType::wrong);
+            CHECK(result->answer == "12");
+            CHECK(result->correctness == 0.0f);
+        }
+        {
+            auto payload  = std::make_unique<event::SubmitAnswer>(1u, 1u, "12");
+            auto response = k.handle(toEvent(EventType::submit_answer, payload));
+            auto result   = response.payload.get<response::CheckResult *>();
+            CHECK(response.type == ResponseType::correct);
+            CHECK(!result);
+        }
+        {
+            auto payload  = std::make_unique<event::SubmitAnswer>(1u, 2u, "3");
+            auto response = k.handle(toEvent(EventType::submit_answer, payload));
+            auto result   = response.payload.get<response::CheckResult *>();
+            CHECK(response.type == ResponseType::correct);
+            CHECK(!result);
+        }
+    }
 }
