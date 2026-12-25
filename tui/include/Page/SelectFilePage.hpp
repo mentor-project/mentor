@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Base/Event/Response.hpp"
-#include "Base/Protocol/Model.hpp"
+#include "Base/View/View.hpp"
 #include "Basic/AppContext.hpp"
 #include "Basic/PageEnum.hpp"
 #include "Event/LoadTestFile.hpp"
@@ -69,7 +69,7 @@ inline void confirmSelectedFile(AppContext &ac)
         ac.pm.navigate(Page::error);
         return;
     }
-    ac.tinfo = response.payload.get<TestInfo *>();
+    ac.tinfo = *response.payload.get<TestInfoView *>();
     ac.pm.navigate(Page::test_preview);
 }
 

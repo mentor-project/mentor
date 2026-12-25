@@ -1,14 +1,13 @@
 #pragma once
 
 #include "Base/Event/Response.hpp"
-#include "Base/Protocol/Model.hpp"
+#include "Base/View/View.hpp"
 #include "Basic/AppContext.hpp"
 #include "Driver/Question.hpp"
-#include "EssayQuestionPage.hpp"
 #include "Event/RequestQuestion.hpp"
 #include "Kernel/Kernel.hpp"
-#include "Page/ChoiceQuestionPage.hpp"
 #include <exftxui/Element/WrappedText.hpp>
+#include <exftxui/Helper/KeyBoard.hpp>
 #include <memory>
 
 namespace mentor::tui
@@ -34,14 +33,11 @@ inline ftxui::Element renderTestPreviewPage(const AppContext &ac) noexcept
     using namespace ftxui;
     using namespace exftxui;
 
-    if (!ac.tinfo)
-        return wrappedtext("没有测试信息");
-
-    const auto &info = *ac.tinfo;
+    const auto &info = ac.tinfo;
 
     Elements rows;
 
-    auto add_row = [&rows](const std::string &label, const std::string &value)
+    auto add_row = [&rows](std::string_view label, std::string_view value)
     {
         if (value.empty())
             return;
@@ -63,7 +59,7 @@ inline ftxui::Element renderTestPreviewPage(const AppContext &ac) noexcept
     add_row("题目数量", std::to_string(info.question_count));
     add_row("分数", std::to_string(info.score));
 
-    if (!info.description.empty())
+    if (!std::string_view{info.description}.empty())
     {
         rows.push_back(separator());
         rows.push_back(wrappedtext("描述") | bold);

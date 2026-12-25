@@ -2,10 +2,9 @@
 
 #include "Basic/AppContext.hpp"
 #include "Basic/PageEnum.hpp"
-#include "Page/ChoiceQuestionPage.hpp"
 #include "Page/EnsureSelectDirPage.hpp"
 #include "Page/ErrorPage.hpp"
-#include "Page/EssayQuestionPage.hpp"
+#include "Page/QuestionPage.hpp"
 #include "Page/SelectCurDirPage.hpp"
 #include "Page/SelectDirPage.hpp"
 #include "Page/SelectFilePage.hpp"
@@ -42,10 +41,8 @@ public:
             return renderSelectFilePage(m_ac);
         case Page::test_preview:
             return renderTestPreviewPage(m_ac);
-        case Page::choice_question:
-            return renderChoiceQuestionPage(m_ac);
-        case Page::essay_question:
-            return renderEssayQuestionPage(m_ac);
+        case Page::question:
+            return renderQuestionPage(m_ac);
         case Page::error:
             return renderErrorPage(m_ac);
         default:
@@ -69,10 +66,8 @@ public:
             return handleSelectFilePageEvent(m_ac, e);
         case Page::test_preview:
             return handleTestPreviewPageEvent(m_ac, e);
-        case Page::choice_question:
-            return handleChoiceQuestionPageEvent(m_ac, e);
-        case Page::essay_question:
-            return handleEssayQuestionPageEvent(m_ac, e);
+        case Page::question:
+            return handleQuestionPageEvent(m_ac, e);
         case Page::error:
             return handleErrorPageEvent(m_ac, e);
         default:

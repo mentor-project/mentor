@@ -15,19 +15,22 @@ inline bool loadChoiceQuestion(AppContext &ac)
     if (ac.coming_question_idx == ac.cur_question_idx)
         return true;
 
-    auto *q = ac.kernel.tryGetQuestion<ChoiceQuestion>(ac.cur_question_handle);
-    if (!q)
+    auto view = ac.kernel.tryGetQuestionView<ChoiceQuestionView>(ac.cur_question_handle);
+    if (view->first.empty() && view->second.empty())
         return false;
 
     ac.cur_question_idx = ac.coming_question_idx;
     // We do not modify coming_question_idx here, it should be modified by handleEvent.
 
-    auto &state       = ac.choice_question_state;
-    state.question    = q;
+    auto &question_state = ac.question_state;
+    question_state.clear();
+    question_state.cqv = view->first;
+    auto &state        = ac.choice_question_state;
+    state.clear();
+    state.ceqv        = view->second;
     state.correctness = -1.0f;
-    state.panel.clear();
-    state.panel.setMode(q->isMultiple() ? exftxui::OptionMode::multiple : exftxui::OptionMode::single);
-    state.panel.setEntries(q->options);
+    state.panel.setMode(state.ceqv.is_multiple ? exftxui::OptionMode::multiple : exftxui::OptionMode::single);
+    state.panel.setEntries(state.ceqv.options);
     return true;
 }
 
@@ -36,20 +39,18 @@ inline bool loadEssayQuestion(AppContext &ac)
     if (ac.coming_question_idx == ac.cur_question_idx)
         return true;
 
-    auto *q = ac.kernel.tryGetQuestion<EssayQuestion>(ac.cur_question_handle);
-    if (!q)
+    auto view = ac.kernel.tryGetQuestionView<EssayQuestionView>(ac.cur_question_handle);
+    if (view->first.empty() && view->second.empty())
         return false;
 
     ac.cur_question_idx = ac.coming_question_idx;
     // We do not modify coming_question_idx here, it should be modified by handleEvent.
 
-    auto &state          = ac.essay_question_state;
-    state.question       = q;
-    state.correct_answer.clear();
-    state.correct_count  = 0;
-    state.inputs.clear();
-    state.input.clear();
-    state.scroll_y = 0.0f;
+    auto &question_state = ac.question_state;
+    question_state.clear();
+    question_state.cqv = view->first;
+    auto &state        = ac.essay_question_state;
+    state.clear();
     return true;
 }
 
@@ -70,7 +71,7 @@ inline void loadQuestion(AppContext &ac)
         return;
     }
     ac.cur_question_handle = *response.payload.get<kernel::QuestionHandle *>();
-    if (ac.kernel.is<ChoiceQuestion>(ac.cur_question_handle))
+    if (ac.kernel.is<ChoiceQuestionView>(ac.cur_question_handle))
     {
         if (!detail::loadChoiceQuestion(ac))
         {
@@ -81,7 +82,7 @@ inline void loadQuestion(AppContext &ac)
             };
             ac.pm.navigate(Page::error);
         }
-        ac.pm.navigate(Page::choice_question);
+        ac.pm.navigate(Page::question);
         return;
     }
     else
@@ -95,7 +96,7 @@ inline void loadQuestion(AppContext &ac)
             };
             ac.pm.navigate(Page::error);
         }
-        ac.pm.navigate(Page::essay_question);
+        ac.pm.navigate(Page::question);
         return;
     }
 }
@@ -110,7 +111,7 @@ inline void loadPrevQuestion(AppContext &ac)
 
 inline void loadNextQuestion(AppContext &ac)
 {
-    if (ac.cur_question_idx < ac.tinfo->question_count - 1)
+    if (ac.cur_question_idx < ac.tinfo.question_count - 1)
         ac.coming_question_idx = ac.cur_question_idx + 1;
 
     loadQuestion(ac);
@@ -118,7 +119,7 @@ inline void loadNextQuestion(AppContext &ac)
 
 inline void loadJumpQuestion(AppContext &ac, uint32_t target)
 {
-    if (target > 0 && target < ac.tinfo->question_count - 1)
+    if (target > 0 && target < ac.tinfo.question_count - 1)
         ac.coming_question_idx = target;
 
     loadQuestion(ac);

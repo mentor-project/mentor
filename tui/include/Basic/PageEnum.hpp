@@ -14,8 +14,7 @@ enum class Page : uint32_t
     ensure_select_dir = 1 << 3,
     select_file = 1 << 4,
     test_preview = 1 << 5,
-    choice_question = 1 << 6,
-    essay_question = 1 << 7,
+    question = 1 << 6,
 
     // Error handling
     error = 1 << 8,
