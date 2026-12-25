@@ -101,13 +101,16 @@ struct ChoiceQuestionView
 
 struct EssayExtraQuestionView
 {
+    uint32_t target = 0xffffffffu;
+
     bool empty() const noexcept
     {
-        return true;
+        return target == 0xffffffffu;
     }
 
     void clear() noexcept
     {
+        target = 0xffffffffu;
     }
 };
 

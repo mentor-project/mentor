@@ -59,10 +59,11 @@ TEST_CASE("testing kernel request question")
 
         auto q              = k.tryGetQuestionView<EssayQuestionView>(*handle);
         auto &[common, ext] = *q;
-        CHECK(common.id == 1);
+        CHECK(common.id == 1u);
         CHECK(common.stem == "s");
-        CHECK(common.score == 10);
+        CHECK(common.score == 10u);
         CHECK(common.hint == "h");
         CHECK(common.solution == "sol");
+        CHECK(ext.target == 2);
     }
 }

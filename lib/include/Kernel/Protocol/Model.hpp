@@ -93,6 +93,7 @@ struct EssayQuestion
         cqv.solution      = solution;
         cqv.id            = id;
         cqv.score         = score;
+        eeqv.target       = answers.size();
         return view_pair;
     }
 };
