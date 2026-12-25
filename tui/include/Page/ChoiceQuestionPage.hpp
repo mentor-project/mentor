@@ -29,17 +29,15 @@ inline ftxui::Element renderChoiceQuestionPage(AppContext &ac)
     constexpr int width = 72;
 
     Elements body;
-    body.push_back(wrappedtext("第 " + std::to_string(ac.cur_question_idx + 1) + " 题") | bold);
+    body.push_back(hbox({wrappedtext("第 " + std::to_string(ac.cur_question_idx + 1) + " 题") | bold,
+                         wrappedtext("   分值 " + std::to_string(question->score)) | dim}));
     body.push_back(wrappedtext(""));
     body.push_back(wrappedtext(question->stem) | bold);
     if (!question->hint.empty())
         body.push_back(wrappedtext(question->hint) | dim);
     body.push_back(separator());
 
-    body.push_back(hbox({
-        wrappedtext(question->isMultiple() ? "【多选题】" : "【单选题】") | color(Color::Yellow),
-        wrappedtext("   分值 " + std::to_string(question->score)) | dim,
-    }));
+    body.push_back(wrappedtext(question->isMultiple() ? "【多选题】" : "【单选题】") | color(Color::Yellow));
 
     body.push_back(renderOptionList(state.panel));
     body.push_back(separator());

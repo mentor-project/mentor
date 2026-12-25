@@ -32,7 +32,8 @@ inline ftxui::Element renderEssayQuestionPage(AppContext &ac) noexcept
     }
 
     auto question_panel = vbox({
-        wrappedtext("第 " + std::to_string(ac.cur_question_idx + 1) + " 题") | bold,
+        hbox({wrappedtext("第 " + std::to_string(ac.cur_question_idx + 1) + " 题") | bold,
+              wrappedtext("   分值 " + std::to_string(question->score)) | dim}),
         wrappedtext(""),
         wrappedtext(stem),
     });
