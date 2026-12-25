@@ -29,7 +29,7 @@ TEST_CASE("testing kernel load test file")
     auto response = k.handle(toEvent(EventType::load_test_file, payload));
     CHECK(response.type == ResponseType::load_file_succeed);
     CHECK(k.getState() == State::testing);
-    auto testinfo = response.payload.get<TestInfo *>();
+    auto testinfo = response.payload.get<TestInfoView *>();
     CHECK(testinfo->name == "test");
     CHECK(testinfo->author == "TPPPP");
     CHECK(testinfo->description == "this is a test");

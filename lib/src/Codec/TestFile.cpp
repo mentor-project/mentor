@@ -4,16 +4,16 @@
 namespace mentor::codec
 {
 
-std::optional<TestFile> decodeTestFile(const nlohmann::json &j) noexcept
+std::optional<kernel::TestFile> decodeTestFile(const nlohmann::json &j) noexcept
 {
     if (!j.contains("questions"))
         return std::nullopt;
 
-    auto ti = codec::decode<TestInfo>(j);
+    auto ti = codec::decode<kernel::TestInfo>(j);
     if (!ti)
         return std::nullopt;
 
-    TestFile tf;
+    kernel::TestFile tf;
     tf.info      = *ti;
     tf.questions = j["questions"];
     return tf;

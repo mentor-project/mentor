@@ -1,5 +1,4 @@
 #define DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN
-#include "Base/Protocol/Model.hpp"
 #include "Event/LoadTestFile.hpp"
 #include "Event/RequestQuestion.hpp"
 #include "Kernel/Kernel.hpp"
@@ -31,19 +30,19 @@ TEST_CASE("testing kernel request question")
         auto handle = response.payload.get<QuestionHandle *>();
 
         {
-            auto q = k.tryGetQuestion<EssayQuestion>(*handle);
+            auto q = k.tryGetQuestionView<EssayQuestionView>(*handle);
             CHECK(!q);
         }
 
-        auto q = k.tryGetQuestion<ChoiceQuestion>(*handle);
-        CHECK(q->id == 1);
-        CHECK(q->stem == "s");
-        CHECK(q->score == 10);
-        CHECK(q->options[0] == "op1");
-        CHECK(q->options[1] == "op2");
-        CHECK(q->hint == "h");
-        CHECK(q->answer == 1);
-        CHECK(q->solution == "sol");
+        auto q              = k.tryGetQuestionView<ChoiceQuestionView>(*handle);
+        auto &[common, ext] = *q;
+        CHECK(common.id == 1);
+        CHECK(common.stem == "s");
+        CHECK(common.score == 10);
+        CHECK(common.hint == "h");
+        CHECK(common.solution == "sol");
+        CHECK(ext.options[0] == "op1");
+        CHECK(ext.options[1] == "op2");
     }
 
     SUBCASE("request essay question")
@@ -54,17 +53,16 @@ TEST_CASE("testing kernel request question")
         auto handle = response.payload.get<QuestionHandle *>();
 
         {
-            auto q = k.tryGetQuestion<ChoiceQuestion>(*handle);
+            auto q = k.tryGetQuestionView<ChoiceQuestionView>(*handle);
             CHECK(!q);
         }
 
-        auto q = k.tryGetQuestion<EssayQuestion>(*handle);
-        CHECK(q->id == 1);
-        CHECK(q->stem == "s");
-        CHECK(q->score == 10);
-        CHECK(q->hint == "h");
-        CHECK(q->answers[0] == "12");
-        CHECK(q->answers[1] == "3");
-        CHECK(q->solution == "sol");
+        auto q              = k.tryGetQuestionView<EssayQuestionView>(*handle);
+        auto &[common, ext] = *q;
+        CHECK(common.id == 1);
+        CHECK(common.stem == "s");
+        CHECK(common.score == 10);
+        CHECK(common.hint == "h");
+        CHECK(common.solution == "sol");
     }
 }

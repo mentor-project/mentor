@@ -2,11 +2,13 @@
 
 #include "Base/Event/Event.hpp"
 #include "Base/Event/Response.hpp"
-#include "Base/Protocol/Model.hpp"
-#include "Base/Protocol/TestFile.hpp"
+#include "Base/View/View.hpp"
+#include "Kernel/Protocol/Model.hpp"
+#include "Kernel/Protocol/TestFile.hpp"
 #include "Kernel/State.hpp"
 #include "Service/FileService.hpp"
 #include <concepts>
+#include <optional>
 #include <unordered_map>
 
 namespace mentor::kernel
@@ -33,36 +35,36 @@ public:
 #endif
 
 public:
-    template <typename Question>
-    const Question *tryGetQuestion(QuestionHandle handle) const noexcept
-        requires std::same_as<Question, ChoiceQuestion>
+    template <typename QuestionView>
+    std::optional<ChoiceViewPair> tryGetQuestionView(QuestionHandle handle) const noexcept
+        requires std::same_as<QuestionView, ChoiceQuestionView>
     {
-        if (!is<Question>(handle))
-            return nullptr;
+        if (!is<QuestionView>(handle))
+            return std::nullopt;
 
-        return &m_choice_questions[handle.index];
+        return m_choice_questions[handle.index].toViewPair();
     }
 
-    template <typename Question>
-    const Question *tryGetQuestion(QuestionHandle handle) const noexcept
-        requires std::same_as<Question, EssayQuestion>
+    template <typename QuestionView>
+    std::optional<EssayViewPair> tryGetQuestionView(QuestionHandle handle) const noexcept
+        requires std::same_as<QuestionView, EssayQuestionView>
     {
-        if (!is<Question>(handle))
-            return nullptr;
+        if (!is<QuestionView>(handle))
+            return std::nullopt;
 
-        return &m_essay_questions[handle.index];
+        return m_essay_questions[handle.index].toViewPair();
     }
 
     template <typename Question>
     bool is(QuestionHandle handle) const noexcept
-        requires std::same_as<Question, ChoiceQuestion>
+        requires std::same_as<Question, ChoiceQuestionView>
     {
         return handle.type == QuestionType::choice;
     }
 
     template <typename Question>
     bool is(QuestionHandle handle) const noexcept
-        requires std::same_as<Question, EssayQuestion>
+        requires std::same_as<Question, EssayQuestionView>
     {
         return handle.type == QuestionType::essay;
     }

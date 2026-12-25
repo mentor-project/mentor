@@ -1,14 +1,14 @@
 #pragma once
 
-#include "Base/Protocol/TestFile.hpp"
+#include "Kernel/Protocol/TestFile.hpp"
 
 namespace mentor::codec
 {
 
-std::optional<TestFile> decodeTestFile(const nlohmann::json &) noexcept;
+std::optional<kernel::TestFile> decodeTestFile(const nlohmann::json &) noexcept;
 
 template <typename File>
-concept IsTestFile = std::same_as<File, TestFile>;
+concept IsTestFile = std::same_as<File, kernel::TestFile>;
 
 template <typename File>
 std::optional<File> decode(const nlohmann::json &j) noexcept

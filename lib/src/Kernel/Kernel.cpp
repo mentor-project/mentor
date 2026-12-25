@@ -1,15 +1,14 @@
 #include "Kernel/Kernel.hpp"
 #include "Base/Event/Event.hpp"
 #include "Base/Event/Response.hpp"
-#include "Base/Protocol/Model.hpp"
 #include "Codec/Model.hpp"
 #include "Codec/TestFile.hpp"
 #include "Event/LoadTestFile.hpp"
 #include "Event/RequestQuestion.hpp"
 #include "Event/SubmitAnswer.hpp"
-#include "Response/CheckResult.hpp"
+#include "Kernel/Protocol/Model.hpp"
 #include "Kernel/State.hpp"
-#include <cstdint>
+#include "Response/CheckResult.hpp"
 
 namespace mentor::kernel
 {
@@ -41,10 +40,12 @@ Response Kernel::handleLoadTestFile(Event e) noexcept
     auto decoded     = codec::decode<TestFile>(file);
     if (!decoded.has_value())
         return {ResponseType::load_file_failed};
-    m_test_file                     = std::move(decoded.value());
-    m_state                         = State::testing;
-    m_test_file.info.question_count = m_test_file.questions.size();
-    return {ResponseType::load_file_succeed, &m_test_file.info};
+
+    m_test_file = std::move(decoded.value());
+    auto &info  = m_test_file.info;
+    m_state     = State::testing;
+
+    return {ResponseType::load_file_succeed, Payload::makeOwned<TestInfoView>(info.toView(m_test_file.questions.size()))};
 }
 
 Response Kernel::handleRequestQuestion(Event e) noexcept
@@ -158,9 +159,9 @@ Response Kernel::checkChoiceQuestion(question_index qi, uint32_t choice) noexcep
 
     uint32_t answerCount   = std::popcount(q.answer);
     uint32_t chosenCorrect = std::popcount(choice);
-    double ratio      = answerCount > 0
-                            ? static_cast<float>(chosenCorrect) / answerCount
-                            : 0.0;
+    double ratio           = answerCount > 0
+                                 ? static_cast<float>(chosenCorrect) / answerCount
+                                 : 0.0;
 
     return {ResponseType::wrong, Payload::makeOwned<response::CheckResult>(std::move(answer), ratio)};
 }

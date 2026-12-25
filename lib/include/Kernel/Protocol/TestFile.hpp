@@ -1,9 +1,9 @@
 #pragma once
 
-#include "Base/Protocol/Model.hpp"
+#include "Kernel/Protocol/Model.hpp"
 #include <nlohmann/json.hpp>
 
-namespace mentor
+namespace mentor::kernel
 {
 
 struct TestFile

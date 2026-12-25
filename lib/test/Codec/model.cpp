@@ -18,22 +18,22 @@ TEST_CASE("testing decoding of TestInfo")
             "mode": 1
         }
     )");
-    auto info = *decode<TestInfo>(j);
+    auto info = *decode<kernel::TestInfo>(j);
     CHECK(info.name == "test");
     CHECK(info.author == "TPPPP");
     CHECK(info.description == "this is a test");
-    CHECK(info.mode == TestMode::practice);
+    CHECK(info.mode == 1);
     CHECK(info.id == 99);
     CHECK(info.score == 50);
 
     SUBCASE("default json")
     {
         auto j    = json::parse(R"({"id": 1})");
-        auto info = *decode<TestInfo>(j);
+        auto info = *decode<kernel::TestInfo>(j);
         CHECK(info.name.empty());
         CHECK(info.author.empty());
         CHECK(info.description.empty());
-        CHECK(info.mode == TestMode::unspecified);
+        CHECK(info.mode == 0);
         CHECK(info.id == 1);
         CHECK(info.score == 100);
     }
@@ -41,7 +41,7 @@ TEST_CASE("testing decoding of TestInfo")
     SUBCASE("empty json")
     {
         auto j    = json::parse(R"({})");
-        auto info = decode<TestInfo>(j);
+        auto info = decode<kernel::TestInfo>(j);
         CHECK(!info);
     }
 }
@@ -60,7 +60,7 @@ TEST_CASE("testing decoding of ChoiceQuestion")
             "score": 10
         }
     )");
-    auto question = *decode<ChoiceQuestion>(j);
+    auto question = *decode<kernel::ChoiceQuestion>(j);
     CHECK(question.id == 1);
     CHECK(question.stem == "s");
     CHECK(question.solution == "sol");
@@ -83,7 +83,7 @@ TEST_CASE("testing decoding of ChoiceQuestion")
             "score": 10
         }
     )");
-        auto question = decode<ChoiceQuestion>(j);
+        auto question = decode<kernel::ChoiceQuestion>(j);
         CHECK(!question);
     }
 
@@ -100,7 +100,7 @@ TEST_CASE("testing decoding of ChoiceQuestion")
             "score": 10
         }
     )");
-        auto question = decode<ChoiceQuestion>(j);
+        auto question = decode<kernel::ChoiceQuestion>(j);
         CHECK(!question);
     }
 
@@ -116,14 +116,14 @@ TEST_CASE("testing decoding of ChoiceQuestion")
             "score": 10
         }
     )");
-        auto question = decode<ChoiceQuestion>(j);
+        auto question = decode<kernel::ChoiceQuestion>(j);
         CHECK(!question);
     }
 
     SUBCASE("empty json")
     {
         auto j        = json::parse(R"({})");
-        auto question = decode<ChoiceQuestion>(j);
+        auto question = decode<kernel::ChoiceQuestion>(j);
         CHECK(!question);
     }
 }
@@ -141,7 +141,7 @@ TEST_CASE("testing decoding of EssayQuestion")
             "score": 10
         }
     )");
-    auto question = *decode<EssayQuestion>(j);
+    auto question = *decode<kernel::EssayQuestion>(j);
     CHECK(question.id == 1);
     CHECK(question.stem == "s");
     CHECK(question.solution == "sol");
@@ -162,7 +162,7 @@ TEST_CASE("testing decoding of EssayQuestion")
             "score": 10
         }
     )");
-        auto question = decode<EssayQuestion>(j);
+        auto question = decode<kernel::EssayQuestion>(j);
         CHECK(!question);
     }
 
@@ -178,7 +178,7 @@ TEST_CASE("testing decoding of EssayQuestion")
             "score": 10
         }
     )");
-        auto question = decode<EssayQuestion>(j);
+        auto question = decode<kernel::EssayQuestion>(j);
         CHECK(!question);
     }
 
@@ -194,14 +194,14 @@ TEST_CASE("testing decoding of EssayQuestion")
             "score": 10
         }
     )");
-        auto question = decode<EssayQuestion>(j);
+        auto question = decode<kernel::EssayQuestion>(j);
         CHECK(!question);
     }
 
     SUBCASE("empty json")
     {
         auto j        = json::parse(R"({})");
-        auto question = decode<EssayQuestion>(j);
+        auto question = decode<kernel::EssayQuestion>(j);
         CHECK(!question);
     }
 }

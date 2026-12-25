@@ -44,16 +44,16 @@ TEST_CASE("testing decoding of TestFile")
     ],
     "score": 50
 })");
-    auto test_file = decode<TestFile>(j);
+    auto test_file = decode<kernel::TestFile>(j);
     auto &info     = test_file->info;
     CHECK(info.name == "test");
     CHECK(info.author == "TPPPP");
     CHECK(info.description == "this is a test");
-    CHECK(info.mode == TestMode::practice);
+    CHECK(info.mode == 1);
     CHECK(info.id == 99);
     CHECK(info.score == 50);
 
-    auto q1 = *decode<ChoiceQuestion>(test_file->questions[0]);
+    auto q1 = *decode<kernel::ChoiceQuestion>(test_file->questions[0]);
     CHECK(q1.id == 1);
     CHECK(q1.stem == "s");
     CHECK(q1.solution == "sol");
@@ -63,7 +63,7 @@ TEST_CASE("testing decoding of TestFile")
     CHECK(q1.answer == 0);
     CHECK(q1.score == 10);
 
-    auto q2 = *decode<EssayQuestion>(test_file->questions[1]);
+    auto q2 = *decode<kernel::EssayQuestion>(test_file->questions[1]);
     CHECK(q2.id == 1);
     CHECK(q2.stem == "s");
     CHECK(q2.solution == "sol");
