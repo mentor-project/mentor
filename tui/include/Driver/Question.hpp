@@ -43,9 +43,13 @@ inline bool loadEssayQuestion(AppContext &ac)
     ac.cur_question_idx = ac.coming_question_idx;
     // We do not modify coming_question_idx here, it should be modified by handleEvent.
 
-    auto &state       = ac.essay_question_state;
-    state.question    = q;
-    state.correctness = -1.0f;
+    auto &state          = ac.essay_question_state;
+    state.question       = q;
+    state.correct_answer.clear();
+    state.correct_count  = 0;
+    state.inputs.clear();
+    state.input.clear();
+    state.scroll_y = 0.0f;
     return true;
 }
 

@@ -44,7 +44,8 @@ inline ftxui::Element renderChoiceQuestionPage(AppContext &ac)
     body.push_back(renderOptionList(state.panel));
     body.push_back(separator());
 
-    if (correctness >= 0.0f)
+    const bool is_test_mode = ac.tinfo->mode == TestMode::test;
+    if (!is_test_mode && correctness >= 0.0f)
     {
         body.push_back(correctness == 1.0f
                            ? wrappedtext("✓ 回答正确") | color(Color::Green) | bold
@@ -99,6 +100,7 @@ inline bool handleChoiceQuestionPageEvent(AppContext &ac, const ftxui::Event &e)
     {
         auto payload  = std::make_unique<event::SubmitAnswer>(ac.cur_question_idx, state.panel.checkedMask());
         auto response = ac.kernel.handle(toEvent(EventType::submit_answer, payload));
+
         if (response.type == ResponseType::correct)
         {
             correctness = 1.0f;
@@ -107,7 +109,9 @@ inline bool handleChoiceQuestionPageEvent(AppContext &ac, const ftxui::Event &e)
         else if (response.type == ResponseType::wrong)
         {
             auto result = response.payload.get<response::CheckResult *>();
-            correctness = result->correctness;
+            if (result)
+                correctness = result->correctness;
+
             return true;
         }
         return true;

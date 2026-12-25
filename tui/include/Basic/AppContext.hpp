@@ -25,10 +25,12 @@ struct ChoiceQuestionState
 struct EssayQuestionState
 {
     exftxui::InputState input;
+    std::string correct_answer;
     std::vector<std::string> inputs;
     const EssayQuestion *question = nullptr;
-    float correctness             = -1.0f;
+    uint32_t correct_count        = 0;
     float scroll_y                = 0.0f;
+    bool is_last_wrong            = false;
 };
 
 struct AppContext
