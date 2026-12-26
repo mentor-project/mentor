@@ -78,6 +78,16 @@ inline bool handleTestPreviewPageEvent(AppContext &ac, const ftxui::Event &e) no
 {
     if (exftxui::isKeyConfirm(e))
     {
+        if (ac.tinfo.mode == TestMode::unspecified)
+        {
+            ac.oplist_buffer.clear();
+            ac.oplist_buffer.push_back("练习");
+            ac.oplist_buffer.push_back("测试");
+            ac.list_state.setMode(exftxui::OptionMode::choice);
+            ac.list_state.setEntries(ac.oplist_buffer);
+            ac.pm.navigate(Page::select_mode);
+            return true;
+        }
         loadQuestion(ac);
         return true;
     }

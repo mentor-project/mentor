@@ -8,6 +8,7 @@
 #include "Page/SelectCurDirPage.hpp"
 #include "Page/SelectDirPage.hpp"
 #include "Page/SelectFilePage.hpp"
+#include "Page/SelectModePage.hpp"
 #include "Page/TestPreviewPage.hpp"
 #include "Page/WelcomePage.hpp"
 #include <ftxui/component/component_base.hpp>
@@ -41,6 +42,8 @@ public:
             return renderSelectFilePage(m_ac);
         case Page::test_preview:
             return renderTestPreviewPage(m_ac);
+        case Page::select_mode:
+            return renderSelectModePage(m_ac);
         case Page::question:
             return renderQuestionPage(m_ac);
         case Page::error:
@@ -66,6 +69,8 @@ public:
             return handleSelectFilePageEvent(m_ac, e);
         case Page::test_preview:
             return handleTestPreviewPageEvent(m_ac, e);
+        case Page::select_mode:
+            return handleSelectModePageEvent(m_ac, e);
         case Page::question:
             return handleQuestionPageEvent(m_ac, e);
         case Page::error:

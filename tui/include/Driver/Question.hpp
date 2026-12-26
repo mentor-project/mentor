@@ -82,6 +82,7 @@ inline void loadQuestion(AppContext &ac)
                 ac.pm.back();
             };
             ac.pm.navigate(Page::error);
+            return;
         }
         ac.pm.navigate(Page::question);
         return;
@@ -96,6 +97,7 @@ inline void loadQuestion(AppContext &ac)
                 ac.pm.back();
             };
             ac.pm.navigate(Page::error);
+            return;
         }
         ac.pm.navigate(Page::question);
         return;
