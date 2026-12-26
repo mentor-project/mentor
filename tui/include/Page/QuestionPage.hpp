@@ -49,7 +49,7 @@ inline ftxui::Element renderQuestionPage(AppContext &ac) noexcept
     else if (ac.tinfo.mode == TestMode::practice)
         nav_bar = wrappedtext(nav_hint_practice) | dim;
     else
-        assert("unreachable!");
+        unreachable("mode unspecified?");
 
     return vbox({
                scroll_area,
@@ -100,7 +100,7 @@ inline bool handleQuestionPageEvent(AppContext &ac, const ftxui::Event &e) noexc
     if (ac.kernel.is<EssayQuestionView>(ac.cur_question_handle))
         return handleEssayQuestionPanelEvent(ac, e);
 
-    assert("unreachable");
+    unreachable("what is kind of question?");
     return false;
 }
 

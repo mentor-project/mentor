@@ -57,7 +57,7 @@ inline void applyChoiceRenderPolicy(AppContext &ac, ftxui::Elements &body)
     default:
         break;
     }
-    assert("unreachable!");
+    unreachable("mode unspecified?");
 }
 
 inline void applyChoicePracticeEventPolicy(AppContext &ac, Response response)
@@ -77,7 +77,7 @@ inline void applyChoicePracticeEventPolicy(AppContext &ac, Response response)
         correctness = result->correctness;
         return;
     }
-    assert("unreachable!");
+    unreachable();
 }
 
 inline void applyChoiceTestEventPolicy(AppContext &ac, Response response)
@@ -96,7 +96,7 @@ inline void applyChoiceTestEventPolicy(AppContext &ac, Response response)
         correctness = result->correctness;
         return;
     }
-    assert("unreachable!");
+    unreachable();
 }
 
 inline void applyChoiceEventPolicy(AppContext &ac, Response response)
@@ -112,7 +112,7 @@ inline void applyChoiceEventPolicy(AppContext &ac, Response response)
     default:
         break;
     }
-    assert("unreachable!");
+    unreachable("mode unspecified?");
 }
 
 } // namespace detail

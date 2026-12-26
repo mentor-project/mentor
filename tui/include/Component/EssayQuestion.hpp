@@ -98,7 +98,7 @@ inline void applyEssayRenderPolicy(AppContext &ac, ftxui::Elements &body)
     default:
         break;
     }
-    assert("unreachable!");
+    unreachable("mode unspecified?");
 }
 
 inline void applyEssayPracticeEventPolicy(AppContext &ac, Response response)
@@ -126,7 +126,7 @@ inline void applyEssayPracticeEventPolicy(AppContext &ac, Response response)
         question_state.correct_answer = result->answer;
         return;
     }
-    assert("unreachable!");
+    unreachable();
 }
 
 inline void applyEssayTestEventPolicy(AppContext &ac, Response response)
@@ -155,7 +155,7 @@ inline void applyEssayTestEventPolicy(AppContext &ac, Response response)
             state.has_finished = true;
         return;
     }
-    assert("unreachable!");
+    unreachable();
 }
 
 inline void applyEssayEventPolicy(AppContext &ac, Response response)
@@ -171,7 +171,7 @@ inline void applyEssayEventPolicy(AppContext &ac, Response response)
     default:
         break;
     }
-    assert("unreachable!");
+    unreachable("mode unspecified?");
 }
 
 } // namespace detail
