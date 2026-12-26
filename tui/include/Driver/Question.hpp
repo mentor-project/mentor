@@ -51,6 +51,7 @@ inline bool loadEssayQuestion(AppContext &ac)
     question_state.cqv = view->first;
     auto &state        = ac.essay_question_state;
     state.clear();
+    state.eeqv = view->second;
     return true;
 }
 

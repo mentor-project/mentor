@@ -39,13 +39,17 @@ inline ftxui::Element renderQuestionPage(AppContext &ac) noexcept
     body.push_back(header);
     body.insert(body.end(), question_panel.begin(), question_panel.end());
 
-    // we will handle it in next commit.
-    // const bool is_test_mode = ac.tinfo.mode == TestMode::test;
-
     auto scroll_area = vbox(std::move(body)) |
                        focusPositionRelative(0.0f, question_state.scroll_y) | vscroll_indicator | yframe | flex;
 
-    auto nav_bar = wrappedtext(nav_hint) | dim;
+    ftxui::Element nav_bar;
+
+    if (ac.tinfo.mode == TestMode::test)
+        nav_bar = wrappedtext(nav_hint_test) | dim;
+    else if (ac.tinfo.mode == TestMode::practice)
+        nav_bar = wrappedtext(nav_hint_practice) | dim;
+    else
+        assert("unreachable!");
 
     return vbox({
                scroll_area,
@@ -75,16 +79,19 @@ inline bool handleQuestionPageEvent(AppContext &ac, const ftxui::Event &e) noexc
         }
     }
 
-    if (e == ftxui::Event::F2)
+    if (ac.tinfo.mode == TestMode::test)
     {
-        loadPrevQuestion(ac);
-        return true;
-    }
+        if (e == ftxui::Event::F2)
+        {
+            loadPrevQuestion(ac);
+            return true;
+        }
 
-    if (e == ftxui::Event::F3)
-    {
-        loadNextQuestion(ac);
-        return true;
+        if (e == ftxui::Event::F3)
+        {
+            loadNextQuestion(ac);
+            return true;
+        }
     }
 
     if (ac.kernel.is<ChoiceQuestionView>(ac.cur_question_handle))

@@ -58,20 +58,24 @@ struct EssayQuestionState
 {
     exftxui::InputState input;
     std::vector<std::string> inputs;
+    EssayExtraQuestionView eeqv;
     uint32_t correct_count = 0u;
     bool is_last_wrong     = false;
+    bool has_finished      = false;
 
     void clear()
     {
         input.clear();
         inputs.clear();
+        eeqv.clear();
         correct_count = 0u;
         is_last_wrong = false;
+        has_finished  = false;
     }
 
     bool empty() const noexcept
     {
-        return input.empty();
+        return eeqv.empty();
     }
 };
 
