@@ -60,10 +60,13 @@ inline void applyChoiceRenderPolicy(AppContext &ac, ftxui::Elements &body)
     unreachable("mode unspecified?");
 }
 
-inline void applyChoicePracticeEventPolicy(AppContext &ac, Response response)
+inline void applyChoicePracticeEventPolicy(AppContext &ac)
 {
     auto &state       = ac.choice_question_state;
     auto &correctness = state.correctness;
+
+    auto payload  = std::make_unique<event::SubmitAnswer>(ac.cur_question_idx, state.panel.checkedMask());
+    auto response = ac.kernel.handle(toEvent(EventType::submit_answer, payload));
 
     if (response.type == ResponseType::correct)
     {
@@ -80,10 +83,13 @@ inline void applyChoicePracticeEventPolicy(AppContext &ac, Response response)
     unreachable();
 }
 
-inline void applyChoiceTestEventPolicy(AppContext &ac, Response response)
+inline void applyChoiceTestEventPolicy(AppContext &ac)
 {
     auto &state       = ac.choice_question_state;
     auto &correctness = state.correctness;
+
+    auto payload  = std::make_unique<event::SubmitAnswer>(ac.cur_question_idx, state.panel.checkedMask());
+    auto response = ac.kernel.handle(toEvent(EventType::submit_answer, payload));
 
     if (response.type == ResponseType::correct)
     {
@@ -99,15 +105,15 @@ inline void applyChoiceTestEventPolicy(AppContext &ac, Response response)
     unreachable();
 }
 
-inline void applyChoiceEventPolicy(AppContext &ac, Response response)
+inline void applyChoiceEventPolicy(AppContext &ac)
 {
     switch (ac.tinfo.mode)
     {
     case TestMode::practice:
-        applyChoicePracticeEventPolicy(ac, std::move(response));
+        applyChoicePracticeEventPolicy(ac);
         return;
     case TestMode::test:
-        applyChoiceTestEventPolicy(ac, std::move(response));
+        applyChoiceTestEventPolicy(ac);
         return;
     default:
         break;
@@ -150,9 +156,7 @@ inline bool handleChoiceQuestionPanelEvent(AppContext &ac, const ftxui::Event &e
 
     if (exftxui::isKeyConfirm(e))
     {
-        auto payload  = std::make_unique<event::SubmitAnswer>(ac.cur_question_idx, state.panel.checkedMask());
-        auto response = ac.kernel.handle(toEvent(EventType::submit_answer, payload));
-        detail::applyChoiceEventPolicy(ac, std::move(response));
+        detail::applyChoiceEventPolicy(ac);
         return true;
     }
 

@@ -26,16 +26,7 @@ inline void applyEssayPracticeRenderPolicy(AppContext &ac, ftxui::Elements &body
     auto &state                 = ac.essay_question_state;
     auto &correct_count         = state.correct_count;
 
-    std::string stem = std::string{common_question.stem};
-    if (state.has_finished)
-    {
-        for (const auto &line : state.inputs)
-        {
-            body.push_back(wrappedtext(""));
-            body.push_back(wrappedtext(line));
-        }
-    }
-    body.push_back(wrappedtext(stem));
+    body.push_back(wrappedtext(common_question.stem));
 
     if (!state.has_finished)
     {
@@ -64,18 +55,13 @@ inline void applyEssayTestRenderPolicy(AppContext &ac, ftxui::Elements &body)
     auto &state                 = ac.essay_question_state;
     auto &correct_count         = state.correct_count;
 
-    std::string stem = std::string{common_question.stem};
+    body.push_back(wrappedtext(common_question.stem));
     if (state.has_finished)
     {
         for (const auto &line : state.inputs)
-        {
-            body.push_back(wrappedtext(""));
             body.push_back(wrappedtext(line));
-        }
     }
-    body.push_back(wrappedtext(stem));
-
-    if (!state.has_finished)
+    else
     {
         body.push_back(separator());
         ac.place_holder_buffer = "第 " + std::to_string(state.inputs.size() + 1) + " 行";
@@ -101,11 +87,14 @@ inline void applyEssayRenderPolicy(AppContext &ac, ftxui::Elements &body)
     unreachable("mode unspecified?");
 }
 
-inline void applyEssayPracticeEventPolicy(AppContext &ac, Response response)
+inline void applyEssayPracticeEventPolicy(AppContext &ac)
 {
     auto &question_state = ac.question_state;
     auto &state          = ac.essay_question_state;
     auto &correct_count  = state.correct_count;
+
+    auto payload  = std::make_unique<event::SubmitAnswer>(ac.cur_question_idx, state.inputs.size() + 1, state.input.getContent());
+    auto response = ac.kernel.handle(toEvent(EventType::submit_answer, payload));
 
     if (response.type == ResponseType::correct)
     {
@@ -129,11 +118,17 @@ inline void applyEssayPracticeEventPolicy(AppContext &ac, Response response)
     unreachable();
 }
 
-inline void applyEssayTestEventPolicy(AppContext &ac, Response response)
+inline void applyEssayTestEventPolicy(AppContext &ac)
 {
     auto &question_state = ac.question_state;
     auto &state          = ac.essay_question_state;
     auto &correct_count  = state.correct_count;
+
+    if(state.has_finished)
+        return;
+    
+    auto payload  = std::make_unique<event::SubmitAnswer>(ac.cur_question_idx, state.inputs.size() + 1, state.input.getContent());
+    auto response = ac.kernel.handle(toEvent(EventType::submit_answer, payload));
 
     if (response.type == ResponseType::correct)
     {
@@ -158,15 +153,15 @@ inline void applyEssayTestEventPolicy(AppContext &ac, Response response)
     unreachable();
 }
 
-inline void applyEssayEventPolicy(AppContext &ac, Response response)
+inline void applyEssayEventPolicy(AppContext &ac)
 {
     switch (ac.tinfo.mode)
     {
     case TestMode::practice:
-        applyEssayPracticeEventPolicy(ac, std::move(response));
+        applyEssayPracticeEventPolicy(ac);
         return;
     case TestMode::test:
-        applyEssayTestEventPolicy(ac, std::move(response));
+        applyEssayTestEventPolicy(ac);
         return;
     default:
         break;
@@ -200,9 +195,7 @@ inline bool handleEssayQuestionPanelEvent(AppContext &ac, const ftxui::Event &e)
 
     if (exftxui::isKeyConfirm(e))
     {
-        auto payload  = std::make_unique<event::SubmitAnswer>(ac.cur_question_idx, state.inputs.size() + 1, state.input.getContent());
-        auto response = ac.kernel.handle(toEvent(EventType::submit_answer, payload));
-        detail::applyEssayEventPolicy(ac, std::move(response));
+        detail::applyEssayEventPolicy(ac);
         return true;
     }
 
